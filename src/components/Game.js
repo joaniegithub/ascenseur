@@ -16,9 +16,6 @@ import {
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import Ascenseur from "./Ascenseur";
 import { TWO_WAYS } from "store/constants";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogTitle from "@mui/material/DialogTitle";
 
 const styles = gameTableRowsStyles;
 
@@ -30,16 +27,6 @@ const getBets = (game, i) => {
 
 const Game = (props) => {
 	const { classes } = props;
-
-	const [confirmCancelGameOpen, setConfirmCancelGameOpen] = React.useState(false);
-	// Confirm Delete Dialog
-	const handleConfirmCancelGameClose = () => {
-		setConfirmCancelGameOpen(false);
-		dispatch(newGame());
-	};
-	const handleConfirmCancelGameDisagree = () => {
-		setConfirmCancelGameOpen(false);
-	};
 
 	// const settings = useSettings();
 	const game = useCurrentGame();
@@ -54,10 +41,6 @@ const Game = (props) => {
 	const handleNew = () => {
 		dispatch(newGame());
 	};
-	const handleCancelGame = () => {
-		setConfirmCancelGameOpen(true);
-	};
-
 	const isBetPhase = game.currentPhase === 0;
 	const isPostBetPhase = game.currentPhase === 1;
 	const isTricksPhase = game.currentPhase === 2;
@@ -191,54 +174,29 @@ const Game = (props) => {
 							Nouvelle partie
 						</Button>
 					) : (
-						<React.Fragment>
-							<Button onClick={handleCancelGame} variant="outlined">
-								Abandonner
-							</Button>
-							<Button
-								variant="contained"
-								size="small"
-								disabled={btnNextDisabled}
-								endIcon={
-									isBetPhase || isTricksPhase ? (
-										<CheckCircleIcon />
-									) : (
-										<ArrowCircleRightIcon />
-									)
-								}
-								onClick={handleNext}
-							>
-								{isBetPhase
-									? "Confirmer les contrats"
-									: isPostBetPhase
-									? "Passer au décompte"
-									: isTricksPhase
-									? "Confirmer les levées"
-									: "Tour suivant"}
-							</Button>
-						</React.Fragment>
-					)}
-				</div>
-
-				<Dialog
-					open={confirmCancelGameOpen}
-					onClose={handleConfirmCancelGameClose}
-					aria-labelledby="alert-dialog-title"
-				>
-					<DialogTitle id="alert-dialog-title">{`Abandonner la partie?`}</DialogTitle>
-					<DialogActions>
-						<Button variant="outlined" onClick={handleConfirmCancelGameDisagree}>
-							Non
-						</Button>
 						<Button
 							variant="contained"
-							onClick={handleConfirmCancelGameClose}
-							autoFocus
+							size="small"
+							disabled={btnNextDisabled}
+							endIcon={
+								isBetPhase || isTricksPhase ? (
+									<CheckCircleIcon />
+								) : (
+									<ArrowCircleRightIcon />
+								)
+							}
+							onClick={handleNext}
 						>
-							Oui
+							{isBetPhase
+								? "Confirmer les contrats"
+								: isPostBetPhase
+								? "Passer au décompte"
+								: isTricksPhase
+								? "Confirmer les levées"
+								: "Tour suivant"}
 						</Button>
-					</DialogActions>
-				</Dialog>
+					)}
+				</div>
 			</React.Fragment>
 		</div>
 	);

@@ -9,6 +9,12 @@ import { useDispatch } from "react-redux";
 import IconButton from "@mui/material/IconButton";
 import InstallMobileIcon from "@mui/icons-material/InstallMobile";
 import InstallDesktopIcon from "@mui/icons-material/InstallDesktop";
+import ExitToAppIcon from "@mui/icons-material/ExitToApp";
+import Dialog from "@mui/material/Dialog";
+import DialogActions from "@mui/material/DialogActions";
+import DialogTitle from "@mui/material/DialogTitle";
+import { Button } from "@mui/material";
+import { newGame } from "store/actions";
 
 const styles = () => ({
 	header: {
@@ -39,10 +45,25 @@ const Header = (props) => {
 	const dispatch = useDispatch();
 
 	const [showInstallButton, setShowInstallButton] = React.useState(true);
+	const [confirmCancelGameOpen, setConfirmCancelGameOpen] = React.useState(false);
 
 	const handleClickLock = () => {
 		dispatch(changeOverrideMode());
 	};
+
+	const handleCancelGame = () => {
+		setConfirmCancelGameOpen(true);
+	};
+	const handleConfirmCancelGameClose = () => {
+		setConfirmCancelGameOpen(false);
+		dispatch(newGame());
+	};
+	const handleConfirmCancelGameDisagree = () => {
+		setConfirmCancelGameOpen(false);
+	};
+
+	const isGameDone =
+		game && game.currentTurn === game.nbTurns - 1 && game.currentPhase === 3;
 
 	const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(
 		navigator.userAgent
@@ -78,6 +99,19 @@ const Header = (props) => {
 			</h1>
 
 			<div>
+				{game && !isGameDone && (
+					<IconButton
+						aria-label="abandonner"
+						onClick={handleCancelGame}
+						size="small"
+						sx={{
+							color: "#ccc",
+						}}
+					>
+						<ExitToAppIcon />
+					</IconButton>
+				)}
+
 				{game && (
 					<IconButton
 						aria-label="close"
@@ -104,6 +138,26 @@ const Header = (props) => {
 					</IconButton>
 				)}
 			</div>
+
+			<Dialog
+				open={confirmCancelGameOpen}
+				onClose={handleConfirmCancelGameClose}
+				aria-labelledby="alert-dialog-title"
+			>
+				<DialogTitle id="alert-dialog-title">{`Abandonner la partie?`}</DialogTitle>
+				<DialogActions>
+					<Button variant="outlined" onClick={handleConfirmCancelGameDisagree}>
+						Non
+					</Button>
+					<Button
+						variant="contained"
+						onClick={handleConfirmCancelGameClose}
+						autoFocus
+					>
+						Oui
+					</Button>
+				</DialogActions>
+			</Dialog>
 
 			{/*<div className={classes.bgSwitcherContainer}>
 				<IconButton onClick={handlePreviousBg}>

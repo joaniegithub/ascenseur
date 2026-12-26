@@ -39,9 +39,9 @@ const Footer = (props) => {
 	return (
 		<React.Fragment>
 			<div className={classes.footer}>
-				<Link onClick={() => handleClickRules()} size="small" component="button">
+				{/*<Link onClick={() => handleClickRules()} size="small" component="button">
 					Règlements
-				</Link>
+				</Link>*/}
 				<p className={classes.footerCopyright}>Ascenseur Compagnon @2021 Joanie Lessnick</p>
 			</div>
 		</React.Fragment>
