@@ -181,6 +181,7 @@ export const gameTableRowsStyles = () => ({
 		flexDirection: "row",
 		justifyContent: "flex-start",
 		overflowX: "auto",
+		overscrollBehaviorX: "none",
 		width: "100%",
 		overflowY: "visible",
 		padding: 0,

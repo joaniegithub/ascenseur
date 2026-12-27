@@ -15,6 +15,7 @@ import {
 } from "./gameTableRowsStyle";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import Ascenseur from "./Ascenseur";
+import ScoreboardModal from "./ScoreboardModal";
 import { TWO_WAYS } from "store/constants";
 
 const styles = gameTableRowsStyles;
@@ -27,6 +28,8 @@ const getBets = (game, i) => {
 
 const Game = (props) => {
 	const { classes } = props;
+
+	const [showScores, setShowScores] = React.useState(false);
 
 	// const settings = useSettings();
 	const game = useCurrentGame();
@@ -164,6 +167,15 @@ const Game = (props) => {
 					</table>
 				</div>
 				<div className={classes.nextStepWrapper}>
+					{game.players.length > 0 && (
+						<Button
+							variant="outlined"
+							size="small"
+							onClick={() => setShowScores(true)}
+						>
+							Score
+						</Button>
+					)}
 					{isGameDone ? (
 						<Button
 							variant="contained"
@@ -197,6 +209,10 @@ const Game = (props) => {
 						</Button>
 					)}
 				</div>
+				<ScoreboardModal
+					open={showScores}
+					onClose={() => setShowScores(false)}
+				/>
 			</React.Fragment>
 		</div>
 	);

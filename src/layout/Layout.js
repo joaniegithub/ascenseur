@@ -26,6 +26,7 @@ const images = [
 
 const styles = (theme) => ({
 	container: {
+		position: "relative",
 		backgroundColor: "#fff",
 		margin: "0",
 		padding: "0 !important",

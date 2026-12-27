@@ -80,7 +80,7 @@ const getStyledLiProperties = ({ isCurrent, isNumber, isOverrideValue, isOverrid
 			: "transparent",
 		...(isNumber && {
 			padding: "0px 5px",
-			margin: "0 -4px",
+			margin: "0 -5px",
 		}),
 		...(!isNumber && {
 			width: "25%",
@@ -112,12 +112,27 @@ export const StyledLiSecondary = styled("li", {
 	shouldForwardProp: shouldFowardPropLiFunction,
 })(getStyledLiPropertiesSecondary);
 
+const MAX_VISIBLE_TURNS = 15;
+
 const Ascenseur = (props) => {
 	const { classes } = props;
 
 	const dispatch = useDispatch();
 	const game = useCurrentGame();
 	const isOverride = game.overrideMode;
+
+	const totalTurns = game.turnNumbers.length;
+	const currentTurn = Math.max(game.currentTurn, 0);
+	let turnStart = 0;
+	let turnEnd = totalTurns;
+	if (totalTurns > MAX_VISIBLE_TURNS) {
+		const half = Math.floor(MAX_VISIBLE_TURNS / 2);
+		turnStart = Math.max(
+			0,
+			Math.min(currentTurn - half, totalTurns - MAX_VISIBLE_TURNS)
+		);
+		turnEnd = turnStart + MAX_VISIBLE_TURNS;
+	}
 
 	const handleClickOverrideTurn = (_turn) => {
 		dispatch(overrideCurrentTurn(_turn));
@@ -129,7 +144,15 @@ const Ascenseur = (props) => {
 	return (
 		<React.Fragment>
 			<ul className={classes.turnNumbers}>
+				{turnStart > 0 && (
+					<StyledLi isNumber={true} key="turn_ellipsis_start">
+						<StyledSpan isNumber={true}>…</StyledSpan>
+					</StyledLi>
+				)}
 				{game.turnNumbers.map((turnNumber, index) => {
+					if (index < turnStart || index >= turnEnd) {
+						return null;
+					}
 					return (
 						<StyledLi
 							isCurrent={game.currentTurn === index}
@@ -151,6 +174,11 @@ const Ascenseur = (props) => {
 						</StyledLi>
 					);
 				})}
+				{turnEnd < totalTurns && (
+					<StyledLi isNumber={true} key="turn_ellipsis_end">
+						<StyledSpan isNumber={true}>…</StyledSpan>
+					</StyledLi>
+				)}
 			</ul>
 			<ul className={classes.phases}>
 				{["Contrat", "Joute", "Décompte", "Pointage"].map((phase, index) => {
