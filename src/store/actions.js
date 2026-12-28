@@ -17,12 +17,12 @@ export const useShowRules = () => {
 	});
 };
 
-// export const editSettings = (_settingsData) => {
-// 	return {
-// 		type: constants.EDIT_SETTINGS,
-// 		settings: _settingsData,
-// 	};
-// };
+export const editSettings = (_settingsData) => {
+	return {
+		type: constants.EDIT_SETTINGS,
+		settings: _settingsData,
+	};
+};
 
 export const newGame = () => {
 	return {

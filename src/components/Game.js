@@ -1,9 +1,17 @@
 import { withStyles } from "@material-ui/core/styles";
-import { useCurrentGame, gameNext, newGame } from "store/actions";
+import {
+	useCurrentGame,
+	gameNext,
+	newGame,
+	useSettings,
+	editSettings,
+} from "store/actions";
 import { useDispatch } from "react-redux";
 import React from "react";
 import ArrowCircleRightIcon from "@mui/icons-material/ArrowCircleRight";
-import { Button } from "@mui/material";
+import VisibilityIcon from "@mui/icons-material/Visibility";
+import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import { Button, IconButton, Tooltip } from "@mui/material";
 import { getGameCanGoNext, getGameTotalBetOrTricks } from "store/selector";
 import GameTableRows from "./GameTableRows";
 import {
@@ -31,9 +39,14 @@ const Game = (props) => {
 
 	const [showScores, setShowScores] = React.useState(false);
 
-	// const settings = useSettings();
 	const game = useCurrentGame();
+	const settings = useSettings();
+	const showDetails = !!settings.showBetTrickDetails;
 	const dispatch = useDispatch();
+
+	const handleToggleDetails = () => {
+		dispatch(editSettings({ showBetTrickDetails: !showDetails }));
+	};
 
 	const handleNext = () => {
 		dispatch(gameNext());
@@ -85,9 +98,18 @@ const Game = (props) => {
 										</StyledTh>
 									);
 								})}
-								<StyledTh isHeader={true} isLast={true} key={"row_0_col_last"}>
-									<StyledDivWrapper isCurrent={true} isHeader={true}>
-										{currentTurnNumber}
+								<StyledTh
+									isHeader={true}
+									isLast={true}
+									isCurrentCol={true}
+									key={"row_0_col_last"}
+								>
+									<StyledDivWrapper
+										isCurrent={true}
+										isHeader={true}
+										style={{ color: "#333" }}
+									>
+									{currentTurnNumber}
 									</StyledDivWrapper>
 								</StyledTh>
 							</StyledTr>
@@ -123,7 +145,12 @@ const Game = (props) => {
 										</StyledTd>
 									);
 								})}
-								<StyledTd isFooter={true} isLast={true} key={"row_last_col_last"}>
+								<StyledTd
+									isFooter={true}
+									isLast={true}
+									isCurrentCol={true}
+									key={"row_last_col_last"}
+								>
 									<StyledDivWrapper isWrapper={true} isFooter={true}>
 										<StyledDivWrapper isCurrent={true} isFooter={true}>
 											{game.currentPhase > 0 &&
@@ -176,6 +203,15 @@ const Game = (props) => {
 							Score
 						</Button>
 					)}
+					<Tooltip
+						title={
+							showDetails ? "Masquer le détail" : "Afficher le détail"
+						}
+					>
+						<IconButton onClick={handleToggleDetails} size="small">
+							{showDetails ? <VisibilityOffIcon /> : <VisibilityIcon />}
+						</IconButton>
+					</Tooltip>
 					{isGameDone ? (
 						<Button
 							variant="contained"

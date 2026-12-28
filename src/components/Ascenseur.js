@@ -11,7 +11,7 @@ const textStyle = {
 	textTransform: "uppercase",
 	color: "#fff",
 	fontWeight: 600,
-	lineHeight: "16px",
+	lineHeight: "20px",
 	fontSize: "14px",
 };
 
@@ -79,8 +79,8 @@ const getStyledLiProperties = ({ isCurrent, isNumber, isOverrideValue, isOverrid
 			? "rgba(0,0,0,0.5)"
 			: "transparent",
 		...(isNumber && {
-			padding: "0px 5px",
-			margin: "0 -5px",
+			padding: "0px 3px",
+			margin: "0 -3px",
 		}),
 		...(!isNumber && {
 			width: "25%",

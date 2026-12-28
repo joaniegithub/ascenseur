@@ -42,11 +42,14 @@ const getStyledTableCellProperties = ({
 	isEven,
 	isWinner,
 	isDealer,
+	isCurrentCol,
 }) => {
 	let bgColor = "transparent";
 	if (isWinner) {
 		bgColor = colors.secondary.main;
-	} else if (isHeader || isFooter) {
+	// } else if (isHeader) {
+	// 	bgColor = colors.primary.focus;
+	} else if (isFooter || isHeader) {
 		bgColor = "#eaeaea";
 	} else if (isFirst || isLast) {
 		bgColor = isEven ? "#fafafa" : "#f2f2f2";
@@ -78,6 +81,12 @@ const getStyledTableCellProperties = ({
 		...((isHeader || isFooter || isFirst || isLast) && {
 			fontWeight: 600,
 		}),
+		/*...(isHeader && {
+			color: "#fff",
+		}),
+		...(isFooter && {
+			borderTop: `2px solid ${colors.primary.main}`,
+		}),*/
 
 		padding: isLast ? "0" : isHeader || isFooter || isFirst ? "6px 10px" : "0",
 		position: isFirst || isLast ? "sticky" : "relative",
@@ -86,6 +95,9 @@ const getStyledTableCellProperties = ({
 		...(isLast && { right: 0 }),
 		textAlign: isFirst ? "left" : "center",
 		backgroundColor: bgColor,
+		...(isCurrentCol && isHeader && {
+			//backgroundColor: `${colors.primary.main}`,
+		}),
 		...(isFirst && {
 			whiteSpace: "nowrap",
 			overflow: "hidden",
@@ -123,7 +135,8 @@ const shouldFowardPropFunction = (prop) =>
 	prop !== "isFirstScoreCol" &&
 	prop !== "isEven" &&
 	prop !== "isWinner" &&
-	prop !== "isDealer";
+	prop !== "isDealer" &&
+	prop !== "isCurrentCol";
 export const StyledTh = styled("th", {
 	shouldForwardProp: shouldFowardPropFunction,
 })(getStyledTableCellProperties);
@@ -220,7 +233,7 @@ export const gameTableRowsStyles = () => ({
 		background: "rgb(47 100 136 / 25%)",
 	},
 	scoreTrickBet: {
-		color: "#000",
+		color: "#888",
 		fontSize: "12px",
 		padding: "0px 6px",
 		fontWeight: "500",
@@ -233,7 +246,7 @@ export const gameTableRowsStyles = () => ({
 		textDecoration: "line-through",
 	},
 	scoreTrickResult: {
-		color: "#000",
+		color: "#888",
 		fontSize: "12px",
 		padding: "0px 6px",
 		fontWeight: "500",

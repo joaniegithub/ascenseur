@@ -1,5 +1,5 @@
 import { withStyles } from "@material-ui/core/styles";
-import { useCurrentGame, gameSetBet, gameSetTricks } from "store/actions";
+import { useCurrentGame, gameSetBet, gameSetTricks, useSettings } from "store/actions";
 import { useDispatch } from "react-redux";
 import React from "react";
 import NumSelector from "./NumSelector";
@@ -12,6 +12,8 @@ const GameTableRows = (props) => {
 
 	// const settings = useSettings();
 	const game = useCurrentGame();
+	const settings = useSettings();
+	const showDetails = !!settings.showBetTrickDetails;
 	const dispatch = useDispatch();
 
 	// Change Bet
@@ -64,26 +66,28 @@ const GameTableRows = (props) => {
 
 		const cellContent = (
 			<StyledDivWrapper isWinner={isWinner} isCurrent={indexCol === currentTurn}>
-				<span className={classes.scoreTrickData}>
-					{(missed || (indexCol === currentTurn && !done)) && (
-						<span
-							className={
-								missed && done ? classes.scoreTrickBetMissed : classes.scoreTrickBet
-							}
-						>
-							{confirmedTurnBet}
-						</span>
-					)}
-					{confirmedTurnTrick !== "" && (
-						<span
-							className={
-								missed ? classes.scoreTrickResultMissed : classes.scoreTrickResult
-							}
-						>
-							{confirmedTurnTrick}
-						</span>
-					)}
-				</span>
+				{showDetails && (
+					<span className={classes.scoreTrickData}>
+						{(missed || (indexCol === currentTurn && !done)) && (
+							<span
+								className={
+									missed && done ? classes.scoreTrickBetMissed : classes.scoreTrickBet
+								}
+							>
+								{confirmedTurnBet}
+							</span>
+						)}
+						{confirmedTurnTrick !== "" && (
+							<span
+								className={
+									missed ? classes.scoreTrickResultMissed : classes.scoreTrickResult
+								}
+							>
+								{confirmedTurnTrick}
+							</span>
+						)}
+					</span>
+				)}
 				<span className={missed && done ? classes.scoreResultMissed : classes.scoreResult}>
 					{confirmedTurnScore}
 				</span>
@@ -96,6 +100,7 @@ const GameTableRows = (props) => {
 				isFirstScoreCol={indexCol === 0}
 				isLast={isLast}
 				isWinner={isWinner}
+				isCurrentCol={indexCol === currentTurn}
 				key={"row_" + (indexRow + 1) + "_col_" + indexCol}
 			>
 				{isLast && (isBetPhase || isTricksPhase) ? (
