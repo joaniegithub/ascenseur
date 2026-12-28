@@ -13,8 +13,22 @@ import * as serviceWorkerRegistration from "./serviceWorkerRegistration";
 const theme = createTheme({
 	palette: { ...colors },
 	typography: { ...typography },
+	shape: { borderRadius: 10 },
 	components: {
-		MuiButton: { ...buttons },
+		MuiButton: {
+			...buttons,
+			defaultProps: { disableElevation: true },
+		},
+		MuiIconButton: {
+			styleOverrides: {
+				root: { borderRadius: 10 },
+			},
+		},
+		MuiTooltip: {
+			styleOverrides: {
+				tooltip: { fontSize: "12px" },
+			},
+		},
 	},
 });
 

@@ -185,8 +185,34 @@ body {
 body {
 	margin: 0;
 	height: 100vh;
+	-webkit-tap-highlight-color: transparent;
 }
 div#root {
 	height: 100%;
 	overflow: auto;
+}
+
+::selection {
+	background: rgba(2, 104, 145, 0.18);
+}
+
+html {
+	scrollbar-width: thin;
+	scrollbar-color: #c3ced4 transparent;
+}
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+::-webkit-scrollbar-thumb {
+	background-color: #c3ced4;
+	border-radius: 8px;
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+	background-color: #9fb0ba;
 }

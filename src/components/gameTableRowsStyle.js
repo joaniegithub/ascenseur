@@ -4,7 +4,7 @@ import { colors } from "styles/styles";
 const getStyledTableRowProperties = ({ isHeader, isFooter, isEven, isWinner }) => {
 	let bgColor = "#fff";
 	if (isHeader || isFooter) {
-		bgColor = "#eaeaea";
+		bgColor = "#f1f4f6";
 	} else if (isWinner) {
 		bgColor = colors.secondary.main;
 	} else {
@@ -15,7 +15,7 @@ const getStyledTableRowProperties = ({ isHeader, isFooter, isEven, isWinner }) =
 		height: "40px",
 		width: "100%",
 		...(!isFooter && {
-			borderBottom: "1px solid #ddd",
+			borderBottom: "1px solid #eef1f3",
 		}),
 		backgroundColor: bgColor,
 	};
@@ -50,7 +50,7 @@ const getStyledTableCellProperties = ({
 	// } else if (isHeader) {
 	// 	bgColor = colors.primary.focus;
 	} else if (isFooter || isHeader) {
-		bgColor = "#eaeaea";
+		bgColor = "#f1f4f6";
 	} else if (isFirst || isLast) {
 		bgColor = isEven ? "#fafafa" : "#f2f2f2";
 	}
@@ -70,13 +70,13 @@ const getStyledTableCellProperties = ({
 		...(!isFirstScoreCol &&
 			!isFirst &&
 			!isLast && {
-				borderLeft: "1px solid #ddd",
+				borderLeft: "1px solid #eef1f3",
 			}),
 		...(isFirst && {
-			borderRight: "3px solid #ddd",
+			borderRight: "3px solid #d8dee3",
 		}),
 		...(isLast && {
-			borderLeft: "3px solid #ddd",
+			borderLeft: "3px solid #d8dee3",
 		}),
 		...((isHeader || isFooter || isFirst || isLast) && {
 			fontWeight: 600,
@@ -188,6 +188,7 @@ export const gameTableRowsStyles = () => ({
 	gameInfo: {
 		margin: "0 12px 6px",
 		fontSize: "12px",
+		color: "#8a97a0",
 	},
 	tableContainer: {
 		display: "flex",
@@ -230,7 +231,7 @@ export const gameTableRowsStyles = () => ({
 		width: "100%",
 		fontSize: "12px",
 		lineHeight: "24px",
-		background: "rgb(47 100 136 / 25%)",
+		background: "rgb(47 100 136 / 12%)",
 	},
 	scoreTrickBet: {
 		color: "#888",
@@ -316,6 +317,11 @@ export const gameTableRowsStyles = () => ({
 		flexDirection: "row",
 		justifyContent: "space-between",
 		padding: "0 12px",
+	},
+	nextStepLeft: {
+		display: "flex",
+		flexDirection: "row",
+		gap: "12px",
 	},
 	betTrickTotalLabel: {
 		display: "inline-block",

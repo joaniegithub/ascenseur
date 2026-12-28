@@ -35,7 +35,10 @@ const styles = (theme) => ({
 		display: "flex !important",
 		flexDirection: "column",
 		"@media (min-width: 901px)": {
-			border: "#ddd 1px solid",
+			border: "#e2e6e8 1px solid",
+			borderRadius: "18px",
+			boxShadow: "0 12px 40px rgba(15, 40, 60, 0.12)",
+			overflow: "hidden",
 			minHeight: "initial",
 		},
 	},

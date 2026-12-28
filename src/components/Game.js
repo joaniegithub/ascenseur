@@ -194,24 +194,26 @@ const Game = (props) => {
 					</table>
 				</div>
 				<div className={classes.nextStepWrapper}>
-					{game.players.length > 0 && (
-						<Button
-							variant="outlined"
-							size="small"
-							onClick={() => setShowScores(true)}
+					<div>
+						{game.players.length > 0 && (
+							<Button
+								variant="outlined"
+								size="small"
+								onClick={() => setShowScores(true)}
+							>
+								Score
+							</Button>
+						)}
+						<Tooltip
+							title={
+								showDetails ? "Masquer le détail" : "Afficher le détail"
+							}
 						>
-							Score
-						</Button>
-					)}
-					<Tooltip
-						title={
-							showDetails ? "Masquer le détail" : "Afficher le détail"
-						}
-					>
-						<IconButton onClick={handleToggleDetails} size="small">
-							{showDetails ? <VisibilityOffIcon /> : <VisibilityIcon />}
-						</IconButton>
-					</Tooltip>
+							<IconButton onClick={handleToggleDetails} size="small">
+								{showDetails ? <VisibilityOffIcon /> : <VisibilityIcon />}
+							</IconButton>
+						</Tooltip>
+					</div>
 					{isGameDone ? (
 						<Button
 							variant="contained"
