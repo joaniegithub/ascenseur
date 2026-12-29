@@ -45,8 +45,8 @@ export const colors = {
 	},
 
 	secondary: {
-		main: "#7AA8C8",
-		focus: "#5F92B5",
+		main: "#8BCAD4",
+		focus: "#7AA8B8",
 	},
 
 	info: {
@@ -325,13 +325,13 @@ export const typography = {
 export const buttons = {
 	styleOverrides: {
 		contained: {
-			backgroundColor: colors.white.main,
-			color: colors.text.main,
+			backgroundColor: colors.success.main,
+			color: colors.white.main,
 			// padding: `${pxToRem(9)} ${pxToRem(24)}`,
 
-			// "&:hover": {
-			// 	backgroundColor: white.main,
-			// },
+			"&:hover": {
+				backgroundColor: colors.success.focus,
+			},
 
 			"&:active, &:active:focus, &:active:hover": {
 				opacity: 0.85,
@@ -364,6 +364,20 @@ export const buttons = {
 
 			"&:focus:not(:hover)": {
 				backgroundColor: colors.secondary.focus,
+			},
+		},
+
+		outlined: {
+			color: colors.text.main,
+			borderColor: "#ccc",
+
+			"&:hover": {
+				borderColor: colors.text.focus,
+				backgroundColor: "rgba(0, 0, 0, 0.04)",
+			},
+
+			"&:focus:not(:hover)": {
+				borderColor: colors.text.focus,
 			},
 		},
 	},

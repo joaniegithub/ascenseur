@@ -114,7 +114,7 @@ const getStyledTableCellProperties = ({
 				height: "16px",
 				lineHeight: "16px",
 				color: "#fff",
-				backgroundColor: colors.primary.main,
+				backgroundColor: colors.success.main,
 				fontSize: "11px",
 				fontWeight: 400,
 				textAlign: "center",
@@ -156,7 +156,7 @@ const getStyledCellWrapperProperties = ({
 	if (isWinner && isCurrent) {
 		bgColor = colors.primary.main;
 	} else if (isCurrent) {
-		bgColor = colors.secondary.main;
+		bgColor = "rgba(232, 138, 77, 0.18)";
 	}
 	return {
 		display: "flex",

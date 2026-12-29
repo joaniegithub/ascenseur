@@ -74,7 +74,7 @@ export const StyledSpan = styled("span", {
 const getStyledLiProperties = ({ isCurrent, isNumber, isOverrideValue, isOverride }) => {
 	return {
 		backgroundColor: isCurrent
-			? colors.primary.main
+			? colors.secondary.main
 			: isOverrideValue && isOverride
 			? "rgba(0,0,0,0.5)"
 			: "transparent",

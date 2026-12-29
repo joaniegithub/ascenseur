@@ -25,6 +25,7 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import Ascenseur from "./Ascenseur";
 import ScoreboardModal from "./ScoreboardModal";
 import { TWO_WAYS } from "store/constants";
+import { colors } from "styles/styles";
 
 const styles = gameTableRowsStyles;
 
@@ -218,6 +219,7 @@ const Game = (props) => {
 						<Button
 							variant="contained"
 							size="small"
+							color="success"
 							endIcon={<ArrowCircleRightIcon />}
 							onClick={handleNew}
 						>
@@ -227,6 +229,7 @@ const Game = (props) => {
 						<Button
 							variant="contained"
 							size="small"
+							color="success"
 							disabled={btnNextDisabled}
 							endIcon={
 								isBetPhase || isTricksPhase ? (
