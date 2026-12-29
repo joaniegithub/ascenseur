@@ -11,7 +11,7 @@ const styles = () => ({
 		flexDirection: "row",
 		justifyContent: "space-between",
 		...mainPadding,
-		backgroundColor: "#fafafa",
+		backgroundColor: "#F5F3EF",
 		paddingTop: "4px",
 		paddingBottom: "4px",
 	},

@@ -194,7 +194,7 @@ const Game = (props) => {
 					</table>
 				</div>
 				<div className={classes.nextStepWrapper}>
-					<div>
+					<div className={classes.nextStepLeft}>
 						{game.players.length > 0 && (
 							<Button
 								variant="outlined"

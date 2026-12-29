@@ -138,7 +138,7 @@ div#root {
 }
 @media (min-width: 901px) {
 	body {
-		background-color: #eaedee;
+		background-color: #E8E4D9;
 	}
 	div#root {
 		height: 100%;
@@ -193,12 +193,12 @@ div#root {
 }
 
 ::selection {
-	background: rgba(2, 104, 145, 0.18);
+	background: rgba(43, 76, 94, 0.18);
 }
 
 html {
 	scrollbar-width: thin;
-	scrollbar-color: #c3ced4 transparent;
+	scrollbar-color: #C6C0B4 transparent;
 }
 ::-webkit-scrollbar {
 	width: 10px;
@@ -208,11 +208,11 @@ html {
 	background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-	background-color: #c3ced4;
+	background-color: #C6C0B4;
 	border-radius: 8px;
 	border: 2px solid transparent;
 	background-clip: content-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-	background-color: #9fb0ba;
+	background-color: #B0A99E;
 }

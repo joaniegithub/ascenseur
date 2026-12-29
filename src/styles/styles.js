@@ -40,23 +40,23 @@ export const colors = {
 	},
 
 	primary: {
-		main: "#026891ff",
-		focus: "#013452ff",
+		main: "#2B4C5E",
+		focus: "#1E3A48",
 	},
 
 	secondary: {
-		main: "#8bb8caff",
-		focus: "#8bb8caff",
+		main: "#7AA8C8",
+		focus: "#5F92B5",
 	},
 
 	info: {
-		main: "#2f6488",
-		focus: "#143d59",
+		main: "#456B7F",
+		focus: "#335363",
 	},
 
 	success: {
-		main: "#4CAF50",
-		focus: "#67bb6a",
+		main: "#E88A4D",
+		focus: "#D6732E",
 	},
 
 	warning: {

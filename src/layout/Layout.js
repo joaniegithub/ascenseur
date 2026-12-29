@@ -27,7 +27,7 @@ const images = [
 const styles = (theme) => ({
 	container: {
 		position: "relative",
-		backgroundColor: "#fff",
+		backgroundColor: "#F5F3EF",
 		margin: "0",
 		padding: "0 !important",
 
@@ -35,9 +35,9 @@ const styles = (theme) => ({
 		display: "flex !important",
 		flexDirection: "column",
 		"@media (min-width: 901px)": {
-			border: "#e2e6e8 1px solid",
+			border: "#E8E4D9 1px solid",
 			borderRadius: "18px",
-			boxShadow: "0 12px 40px rgba(15, 40, 60, 0.12)",
+			boxShadow: "0 12px 40px rgba(43, 76, 94, 0.1)",
 			overflow: "hidden",
 			minHeight: "initial",
 		},

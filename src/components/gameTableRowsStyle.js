@@ -4,18 +4,18 @@ import { colors } from "styles/styles";
 const getStyledTableRowProperties = ({ isHeader, isFooter, isEven, isWinner }) => {
 	let bgColor = "#fff";
 	if (isHeader || isFooter) {
-		bgColor = "#f1f4f6";
+		bgColor = "#EBE7E1";
 	} else if (isWinner) {
 		bgColor = colors.secondary.main;
 	} else {
-		bgColor = isEven ? "#ffffff" : "#fafafa";
+		bgColor = isEven ? "#ffffff" : "#F7F5F1";
 	}
 	return {
 		position: "relative",
 		height: "40px",
 		width: "100%",
 		...(!isFooter && {
-			borderBottom: "1px solid #eef1f3",
+			borderBottom: "1px solid #E3DFD7",
 		}),
 		backgroundColor: bgColor,
 	};
@@ -50,9 +50,9 @@ const getStyledTableCellProperties = ({
 	// } else if (isHeader) {
 	// 	bgColor = colors.primary.focus;
 	} else if (isFooter || isHeader) {
-		bgColor = "#f1f4f6";
+		bgColor = "#EBE7E1";
 	} else if (isFirst || isLast) {
-		bgColor = isEven ? "#fafafa" : "#f2f2f2";
+		bgColor = isEven ? "#F7F5F1" : "#F2EFEB";
 	}
 	let maxWidth = "44px";
 	if (isFirst) {
@@ -70,13 +70,13 @@ const getStyledTableCellProperties = ({
 		...(!isFirstScoreCol &&
 			!isFirst &&
 			!isLast && {
-				borderLeft: "1px solid #eef1f3",
+				borderLeft: "1px solid #E3DFD7",
 			}),
 		...(isFirst && {
-			borderRight: "3px solid #d8dee3",
+			borderRight: "3px solid #D4CFC4",
 		}),
 		...(isLast && {
-			borderLeft: "3px solid #d8dee3",
+			borderLeft: "3px solid #D4CFC4",
 		}),
 		...((isHeader || isFooter || isFirst || isLast) && {
 			fontWeight: 600,
@@ -188,7 +188,7 @@ export const gameTableRowsStyles = () => ({
 	gameInfo: {
 		margin: "0 12px 6px",
 		fontSize: "12px",
-		color: "#8a97a0",
+		color: "#8C8578",
 	},
 	tableContainer: {
 		display: "flex",
@@ -231,7 +231,7 @@ export const gameTableRowsStyles = () => ({
 		width: "100%",
 		fontSize: "12px",
 		lineHeight: "24px",
-		background: "rgb(47 100 136 / 12%)",
+		background: "rgb(43 76 94 / 12%)",
 	},
 	scoreTrickBet: {
 		color: "#888",

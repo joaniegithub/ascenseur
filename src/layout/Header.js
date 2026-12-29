@@ -25,7 +25,7 @@ const styles = () => ({
 		justifyContent: "space-between",
 		...wrapperForAbsolute,
 		...mainPadding,
-		backgroundColor: "#fafafa",
+		backgroundColor: "#F5F3EF",
 		paddingTop: "4px",
 		paddingBottom: "4px",
 	},

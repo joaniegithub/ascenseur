@@ -36,7 +36,7 @@ const styles = () => ({
 		textAlign: "right",
 	},
 	winnerScore: {
-		color: colors.primary.main,
+		color: colors.success.main,
 	},
 });
 
